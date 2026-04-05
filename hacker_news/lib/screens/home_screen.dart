@@ -51,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _loadStories() async {
     final data = await fetchData();
-    final storyIds = data.take(20).toList();
+    final storyIds = data.take(30).toList();
     final stories = await Future.wait(
       storyIds.map((id) => fetchStory(id)),
     );
