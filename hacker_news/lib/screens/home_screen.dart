@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:hacker_news/models/hacker_news_item.dart';
 import 'package:http/http.dart' as http;
 import '../screens/web_view_screen.dart';
+import '../screens/login_screen.dart';
+
 Future<HackerNewsItem> fetchStory(int id) async {
   final response = await http.get(
     Uri.parse('https://hacker-news.firebaseio.com/v0/item/$id.json'),
@@ -49,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _loadStories() async {
     final data = await fetchData();
-    final storyIds = data.take(50).toList();
+    final storyIds = data.take(20).toList();
     final stories = await Future.wait(
       storyIds.map((id) => fetchStory(id)),
     );
@@ -64,7 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: const Icon(Icons.login),
+        leading: IconButton(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => LoginScreen())), icon: Icon(Icons.login)),
         centerTitle: true,
         backgroundColor: Colors.blue[200],
         title: const Text('Hacker News'),
@@ -84,8 +86,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               )
             },
-            title: Text('Title: ${story.title}'),
-            subtitle: Text('Username: ${story.by} \nNumber of comments: ${story.kids.length.toString()} \nTime: ${DateTime.fromMillisecondsSinceEpoch(story.time * 1000)}',
+            title: Text('Username: ${story.by} \n\nTitle: ${story.title}'),
+            subtitle: Text('Number of comments: ${story.kids.length.toString()} \nTime: ${DateTime.fromMillisecondsSinceEpoch(story.time * 1000)}',
             style: TextStyle(
               fontWeight: FontWeight.bold,
               

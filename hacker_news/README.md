@@ -1,17 +1,7 @@
-# hacker_news
+ana khdmt Part 1 and part 2 dsubject ogadit ui dial login 
 
-A new Flutter project.
+-- webview la dkhelti liha mn google ( debugiti mn google ) gama atkhdm hit gama msupportia khask ya ima emulator/tel dialk 
 
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+-- matbdlich fdakchi li katb ana mnghir la kant chi haja daroria bzaf gha zidi dok parts lokhrin 
+atbday lkhdma mn /lib/screens/login_screen  line 31 
+atbedli dik print("login pressed") bfunction li kathundli login osf atkmli lkhdma eadi la mafhmtich chi haja fllogic wla  fsubject swlini
