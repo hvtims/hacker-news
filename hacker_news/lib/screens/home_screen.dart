@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:hacker_news/models/hacker_news_item.dart';
 import 'package:http/http.dart' as http;
-
+import '../screens/web_view_screen.dart';
 Future<HackerNewsItem> fetchStory(int id) async {
   final response = await http.get(
     Uri.parse('https://hacker-news.firebaseio.com/v0/item/$id.json'),
@@ -75,15 +75,22 @@ class _HomeScreenState extends State<HomeScreen> {
           final story = _storyData[index];
 
           return ListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0) ,
             onTap: () => {
-              print(story.url),
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => WebbiewScreen(url: story.url),
+                ),
+              )
             },
-            title: Text('title: ${story.title}'),
-            subtitle: Text('username: ${story.by}',
+            title: Text('Title: ${story.title}'),
+            subtitle: Text('Username: ${story.by} \nNumber of comments: ${story.kids.length.toString()} \nTime: ${DateTime.fromMillisecondsSinceEpoch(story.time * 1000)}',
             style: TextStyle(
               fontWeight: FontWeight.bold,
               
             ),),
+            
             leading: Text(index.toString()),
             trailing: Text(story.score.toString()),
           );
