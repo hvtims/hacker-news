@@ -9,6 +9,7 @@ class HackerNewsItem {
     required this.title,
     required this.type,
     required this.url,
+    this.text,
   });
 
   final String by;
@@ -20,6 +21,7 @@ class HackerNewsItem {
   final String title;
   final String type;
   final String url;
+  final String? text;
 
   factory HackerNewsItem.fromJson(Map<String, dynamic> json) {
     return HackerNewsItem(
@@ -32,6 +34,7 @@ class HackerNewsItem {
       title: json['title'] as String? ?? '',
       type: json['type'] as String? ?? '',
       url: json['url'] as String? ?? '',
+      text: json['text'] as String?,
     );
   }
 
@@ -46,6 +49,7 @@ class HackerNewsItem {
       'title': title,
       'type': type,
       'url': url,
+      'text': text,
     };
   }
 }

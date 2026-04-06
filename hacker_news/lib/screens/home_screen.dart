@@ -5,6 +5,7 @@ import 'package:hacker_news/models/hacker_news_item.dart';
 import 'package:http/http.dart' as http;
 import '../screens/web_view_screen.dart';
 import '../screens/login_screen.dart';
+import 'package:html/parser.dart' as parser;
 
 Future<HackerNewsItem> fetchStory(int id) async {
   final response = await http.get(
@@ -75,16 +76,89 @@ class _HomeScreenState extends State<HomeScreen> {
         itemCount: _storyData.length,
         itemBuilder: (context, index) {
           final story = _storyData[index];
-
+          String _parseHtmlString(String htmlString) {
+            final document = parser.parse(htmlString);
+            return document.body?.text ?? '';
+          }
           return ListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0) ,
-            onTap: () => {
+
+            onTap: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => WebbiewScreen(url: story.url),
+                  builder: (context) => Scaffold(
+                    appBar: AppBar(
+                      title: Text(story.title),
+                      backgroundColor: Colors.blue[200],
+                    ),
+                    body: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // ── TITLE ──
+                          Text(
+                            story.title,
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+
+                          const SizedBox(height: 8),
+
+                          // ── META (author, score, comments) ──
+                          Text(
+                            'by ${story.by}  •  ${story.score} pts  •  ${story.kids.length} comments',
+                            style: TextStyle(color: Colors.grey[600], fontSize: 13),
+                          ),
+
+                          const Divider(height: 24),
+
+                          // ── BODY TEXT (if exists) ──
+                          if (story.text != null && story.text!.isNotEmpty)
+                            Expanded(
+                              child: SingleChildScrollView(
+                                child: Text(
+                                  _parseHtmlString(story.text!),
+                                  style: const TextStyle(fontSize: 16),
+                                ),
+                              ),
+                            )
+                          else
+                            const Expanded(
+                              child: Center(
+                                child: Text(
+                                  'No body text for this post.',
+                                  style: TextStyle(color: Colors.grey),
+                                ),
+                              ),
+                            ),
+
+                          // ── OPEN URL BUTTON (if exists) ──
+                          if (story.url.isNotEmpty)
+                            SizedBox(
+                              width: double.infinity,
+                              child: ElevatedButton.icon(
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => WebbiewScreen(url: story.url),
+                                    ),
+                                  );
+                                },
+                                icon: const Icon(Icons.open_in_browser),
+                                label: const Text('Open Link'),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-              )
+              );
             },
             title: Text('Username: ${story.by} \n\nTitle: ${story.title}'),
             subtitle: Text('Number of comments: ${story.kids.length.toString()} \nTime: ${DateTime.fromMillisecondsSinceEpoch(story.time * 1000)}',
